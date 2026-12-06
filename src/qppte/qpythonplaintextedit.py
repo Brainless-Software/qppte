@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
     QTextEdit,
     QVBoxLayout,
     QWidget,
+    QApplication,
 )
 from tree_sitter import Node, QueryCursor
 
@@ -412,6 +413,7 @@ class QPythonPlainTextEdit(QPlainTextEdit):
             text: initial text in the editor.
         """
         super().__init__(parent)
+        self.setStyle(QApplication.style())
         self.settings = settings
         self.__line_numbers_enabled = settings.enableLineNumbers
         self.__syntax_highlighting_enabled = settings.enableSyntaxHighlighting
@@ -431,7 +433,9 @@ class QPythonPlainTextEdit(QPlainTextEdit):
         self.setAutoFillBackground(True)
         self.__highlightStyle = settings.highlightStyle
         self.__highlightStyleDict = self.__styles[settings.highlightStyle]
-        self.__background_color = QColor(self.__highlightStyleDict["QPlainTextEdit_background_color"])
+        bg_color = self.__highlightStyleDict["QPlainTextEdit_background_color"]
+        self.setStyleSheet(f"background-color: {bg_color};")
+        self.__background_color = QColor(bg_color)
         palette = self.palette()
         palette.setColor(QPalette.ColorRole.Base, self.__background_color)
         palette.setColor(
@@ -1112,7 +1116,9 @@ class QPythonPlainTextEdit(QPlainTextEdit):
             saved_position = self.textCursor().position()
             self.__highlightStyle = highlightStyle
             self.__highlightStyleDict = self.__styles[highlightStyle]
-            self.__background_color = QColor(self.__highlightStyleDict["QPlainTextEdit_background_color"])
+            bg_color = self.__highlightStyleDict["QPlainTextEdit_background_color"]
+            self.setStyleSheet(f"background-color: {bg_color};")
+            self.__background_color = QColor(bg_color)
             palette = self.palette()
             palette.setColor(QPalette.ColorRole.Base, self.__background_color)
             palette.setColor(
